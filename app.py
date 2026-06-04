@@ -12,7 +12,7 @@ with gr.Blocks() as demo:
 
     with gr.Row(equal_height=True):
         with gr.Column(variant="panel"):
-            img = gr.Image(label="Input Image",show_fullscreen_button=False)
+            img = gr.Image(label="Input Image", buttons=["download", "share"])
             pixel_size = gr.Number(label="Pixel Size", minimum=1, value=16)
             blur = gr.Checkbox(label="Blur")
             use_palette = gr.Checkbox(label="Use Palette")
@@ -21,16 +21,12 @@ with gr.Blocks() as demo:
         with gr.Column(variant="panel"):
             output_img = gr.Image(
                 label="Output Image", format="jpeg",
-                show_download_button=False,
-                show_share_button=False,
-                show_fullscreen_button=False
+                buttons=[],
             )
             output_palette = gr.Image(
                 label="Image Palette",
                 format="jpeg",
-                show_download_button=False,
-                show_share_button=False,
-                show_fullscreen_button=False,
+                buttons=[],
                 show_label=False,
                 visible=False,
             )
